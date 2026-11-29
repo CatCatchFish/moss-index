@@ -1,11 +1,11 @@
 (() => {
   const shots = [
+    { src: "./site/assets/shot-01-artisan.png", caption: "奇匠特制三塔 · 风标/鸣钟/云罐全气候天气变身与双专精" },
+    { src: "./site/assets/shot-02-checkin.png", caption: "离线 7 日营地签到 · 第 2/4 天免费领奇匠塔与 18 颗星辉" },
+    { src: "./site/assets/shot-06-talents.png", caption: "营地微光加护 · 10 路 30 阶星辉天赋 45★ 提前满级随时重置" },
     { src: "./site/assets/shot-01-frost.png", caption: "暴风雪逐塔积雪 · 燧火暖区融雪护塔与天气化学联动" },
-    { src: "./site/assets/shot-02-mine.png", caption: "弃采矿道风沙激战 · 十塔齐射与迎面运矿车破阵" },
     { src: "./site/assets/shot-03-mire.png", caption: "瘴雾毒沼三路防线 · 回流闸与沼泽信标机关联动" },
-    { src: "./site/assets/shot-04-atlas.png", caption: "炮塔图谱一览 · 16 座防御建筑与 32 条四级专精分支" },
     { src: "./site/assets/shot-05-map.png", caption: "五大生态 18 关手绘像素大地图与主线闯关推进" },
-    { src: "./site/assets/shot-06-talents.png", caption: "营地微光加护 · 6 条星辉天赋路线随时免费重置" },
   ];
 
   const lightbox = document.getElementById("lightbox");
