@@ -75,22 +75,22 @@
         </li>
       </ul>
 
-      <h3>3. 经您主动触发的评价跳转（TapTap 评价 SDK）</h3>
-      <p>TapTap 评价入口仅在您已开启上述数据服务授权、且 TapSDK 初始化完成后提供。当您在第 6 关或第 12 关通关后返回主线地图，并主动点击弹窗中的“去 TapTap 评价”按钮时，游戏会复用已初始化的 TapSDK 评价模块（<code>com.taptap.sdk:tap-review</code>），读取基础设备与系统信息（系统版本、设备型号、AndroidID、OAID、GAID、TDID）并查询本机是否安装 TapTap 客户端，为您打开评价页面（未安装时打开网页评价页）。<strong>收集频次：</strong>仅在您主动点击“去 TapTap 评价”时单次触发；如您点击“以后再说”，不会触发任何信息读取、包名查询或页面跳转。</p>
+      <h3>3. 经您主动触发的评价与社区跳转（TapTap 评价 / REP 跳转 SDK）</h3>
+      <p>TapTap 评价与社区跳转能力仅在您已开启上述数据服务授权、且 TapSDK 初始化完成后提供。当您在第 6 关或第 12 关通关后点击“去 TapTap 评价”，或在“营地签到 / 礼包码兑换”界面主动点击“去 TapTap 签到 / 前往 TapTap 详情页”时，游戏会调用 TapSDK 评价模块（<code>com.taptap.sdk:tap-review</code>）或跳转模块（<code>com.taptap.sdk:tap-rep</code>），读取基础设备与系统信息并查询本机是否安装 TapTap 客户端，为您直接唤起 TapTap 客户端对应页面（未安装时自动以网页打开）。如您未开启数据服务授权，评价入口不会启用，社区跳转按钮在您主动点击后仅使用系统浏览器打开官方网页，绝不初始化 TapSDK 或查询已安装应用。</p>
       <p>我们不会收集您的姓名、手机号、身份证号、通讯录、精确地理位置、相机、麦克风、相册或剪贴板信息，不要求账号，不接入任何广告 SDK 或支付模块，也不会将上述信息用于自动化决策。</p>
 
       <h2>三、设备权限与包名查询</h2>
       <p>游戏仅声明以下必要系统权限和包名可见性：</p>
       <ul>
-        <li><strong>网络权限（<code>android.permission.INTERNET</code>）与网络状态权限（<code>android.permission.ACCESS_NETWORK_STATE</code>）：</strong>仅在您同意开启可选统计或主动点击“去 TapTap 评价”时，用于连接 TapDB 或打开评价页面并检测网络连接状态。</li>
-        <li><strong>应用包名查询（<code>&lt;queries&gt;</code> 仅限 TapTap 客户端）：</strong>仅声明查询 <code>com.taptap</code>、<code>com.taptap.global</code>、<code>com.taptap.global.lite</code>，且仅在您主动点击“去 TapTap 评价”时用于判断是否拉起 TapTap 客户端，不读取设备上的其他已安装应用列表。</li>
+        <li><strong>网络权限（<code>android.permission.INTERNET</code>）与网络状态权限（<code>android.permission.ACCESS_NETWORK_STATE</code>）：</strong>仅在您同意开启可选统计或主动点击评价/社区跳转按钮时，用于连接 TapDB 或打开对应 TapTap 页面并检测网络连接状态。</li>
+        <li><strong>应用包名查询（<code>&lt;queries&gt;</code> 仅限 TapTap 客户端）：</strong>仅声明查询 <code>com.taptap</code>、<code>com.taptap.global</code>、<code>com.taptap.global.lite</code>，且仅在已开启数据服务授权并由您主动点击评价或社区跳转按钮时用于判断是否拉起 TapTap 客户端，不读取设备上的其他已安装应用列表。</li>
       </ul>
       <p>游戏不申请通讯录、存储、位置、相机、麦克风、相册、悬浮窗或电话状态权限。</p>
 
       <h2>四、自启动与关联启动说明</h2>
       <ul>
         <li><strong>自启动说明：</strong>本游戏不存在开机自启动、定时自启动、广播唤醒或后台静默拉活行为。您退出游戏后，本游戏不会在后台自动启动或驻留运行。</li>
-        <li><strong>关联启动说明：</strong>本游戏仅在您已开启 TapTap 数据服务授权，且在第 6 关或第 12 关通关后<strong>主动点击</strong>“去 TapTap 评价”按钮时，才会单次查询本机是否安装 TapTap 客户端（<code>com.taptap</code>、<code>com.taptap.global</code>、<code>com.taptap.global.lite</code>）并关联启动 TapTap 客户端进入游戏评价页面（未安装时改为打开网页评价页）。如您未授权或点击“以后再说”，不会触发任何关联启动行为。</li>
+        <li><strong>关联启动说明：</strong>本游戏仅在您已开启 TapTap 数据服务授权，且您<strong>主动点击</strong>“去 TapTap 评价”、“去 TapTap 签到”或“前往 TapTap 详情页”按钮时，才会单次查询本机是否安装 TapTap 客户端（<code>com.taptap</code>、<code>com.taptap.global</code>、<code>com.taptap.global.lite</code>）并关联启动 TapTap 客户端进入对应页面（未安装时改为打开网页）。如您未授权或未点击相关按钮，不会触发任何关联启动行为。</li>
       </ul>
 
       <h2>五、我们如何存储和保护个人信息</h2>
@@ -112,11 +112,11 @@
           <strong>隐私政策协议链接：</strong><a href="https://developer.taptap.cn/docs/sdk/start/agreement/" target="_blank" rel="noopener noreferrer">https://developer.taptap.cn/docs/sdk/start/agreement/</a>
         </li>
         <li>
-          <strong>SDK 名称：</strong>TapSDK 评价模块（<code>com.taptap.sdk:tap-review</code>）<br />
+          <strong>SDK 名称：</strong>TapSDK 评价模块（<code>com.taptap.sdk:tap-review</code>）与 REP 跳转模块（<code>com.taptap.sdk:tap-rep</code>）<br />
           <strong>第三方名称：</strong>易玩（上海）网络科技有限公司<br />
           <strong>收集信息类型：</strong>基础设备与系统信息（系统版本、设备型号、AndroidID、OAID、GAID、TDID）及本机 TapTap 客户端（<code>com.taptap</code>、<code>com.taptap.global</code>、<code>com.taptap.global.lite</code>）安装状态<br />
-          <strong>功能用途：</strong>响应您主动发起的评价操作，检测并拉起 TapTap 客户端或网页评价页<br />
-          <strong>收集方式与频次：</strong>仅在已开启数据服务授权且您主动点击“去 TapTap 评价”后单次调用，未点击不触发<br />
+          <strong>功能用途：</strong>响应您主动发起的评价、社区签到或详情页跳转操作，检测并拉起 TapTap 客户端或网页<br />
+          <strong>收集方式与频次：</strong>仅在已开启数据服务授权且您主动点击相关按钮后单次调用，未点击或未授权不触发<br />
           <strong>官方网址：</strong><a href="https://www.taptap.cn/" target="_blank" rel="noopener noreferrer">https://www.taptap.cn/</a><br />
           <strong>隐私政策协议链接：</strong><a href="https://developer.taptap.cn/docs/sdk/start/agreement/" target="_blank" rel="noopener noreferrer">https://developer.taptap.cn/docs/sdk/start/agreement/</a>
         </li>

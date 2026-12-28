@@ -1,11 +1,11 @@
 (() => {
   const shots = [
-    { src: "./site/assets/shot-01-artisan.png", caption: "奇匠特制三塔 · 风标/鸣钟/云罐全气候天气变身与双专精" },
-    { src: "./site/assets/shot-02-checkin.png", caption: "离线 7 日营地签到 · 第 2/4 天免费领奇匠塔与 18 颗星辉" },
-    { src: "./site/assets/shot-06-talents.png", caption: "营地微光加护 · 10 路 30 阶星辉天赋 45★ 提前满级随时重置" },
+    { src: "./site/assets/shot-storm-lobby.png", caption: "v1.3.0 风暴试炼 · 全 19 塔随机编队与免费锁塔重抽" },
+    { src: "./site/assets/shot-storm-relics.png", caption: "v1.3.0 秘宝三选一 · 15 种强力秘宝与双秘宝共鸣质变" },
+    { src: "./site/assets/shot-storm-battle.png", caption: "v1.3.0 风眼盆地无尽战 · 五域全气候轮换与日镜滚木机关" },
+    { src: "./site/assets/shot-01-artisan.png", caption: "奇匠特制三塔 · 风标/鸣钟/云罐全气候天气变身与鎏金涂装" },
     { src: "./site/assets/shot-01-frost.png", caption: "暴风雪逐塔积雪 · 燧火暖区融雪护塔与天气化学联动" },
     { src: "./site/assets/shot-03-mire.png", caption: "瘴雾毒沼三路防线 · 回流闸与沼泽信标机关联动" },
-    { src: "./site/assets/shot-05-map.png", caption: "五大生态 18 关手绘像素大地图与主线闯关推进" },
   ];
 
   const lightbox = document.getElementById("lightbox");
